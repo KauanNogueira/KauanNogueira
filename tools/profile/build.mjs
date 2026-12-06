@@ -1,6 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import opentype from 'opentype.js';
-import { renderLatex } from './math.mjs';
 
 const config = JSON.parse(await readFile(new URL('./profile.json', import.meta.url), 'utf8'));
 const output = new URL('../../assets/terminal/', import.meta.url);
@@ -33,12 +32,11 @@ const pathCoordinates = {
   C: ['x1', 'y1', 'x2', 'y2', 'x', 'y'], Z: [],
 };
 
-function text(label, x, baseline, { size = 18, font = 'mono', color = palette.ink, max = Infinity, align = 'left' } = {}) {
+function text(label, x, baseline, { size = 18, font = 'mono', color = palette.ink, max = Infinity } = {}) {
   const face = fonts[font];
   const advance = face.getAdvanceWidth(label, size);
   const scale = Math.min(size, size * max / advance);
-  const left = x - (align === 'right' ? face.getAdvanceWidth(label, scale) : 0);
-  const outline = face.getPath(label, left, baseline, scale).commands.map(({ type, ...point }) =>
+  const outline = face.getPath(label, x, baseline, scale).commands.map(({ type, ...point }) =>
     type + pathCoordinates[type].map(key => Number(point[key].toFixed(2))).join(' ')).join('');
   return `<path fill="${color}" d="${outline}"/>`;
 }
@@ -86,7 +84,6 @@ function section(id, name) {
 async function header() {
   const height = 258;
   const picture = await readFile(new URL(config.figure.file, import.meta.url));
-  const equation = await renderLatex(config.figure.equation, palette.mint, { x: 663, y: 220, width: 84, height: 25 });
   const windowButtons = ['#c78a69', '#d1ae6b', '#93bc7f'].map((color, index) =>
     `<circle cx="${41 + index * 17}" cy="31" r="4" fill="${color}"/>`).join('');
   const body = frame(W, height, true, true, edge) +
@@ -101,7 +98,7 @@ async function header() {
     rect(664, 65, 164, 155, '#1e3022') +
     path('M653 70V63H660M832 63H839V70M653 214V221H660M832 221H839V214M641 72V218', '#52664e') +
     `<image href="data:image/png;base64,${picture.toString('base64')}" x="670" y="65" width="152" height="152"/>` +
-    equation + text(config.figure.label, 838, 241, { size: 15, color: palette.amber, align: 'right', max: 84 });
+    text(config.figure.label, 670, 241, { size: 15, color: palette.amber, max: 152 });
   return asset('cabecalho.svg', W, height, `${config.name}. ${config.role}. ${config.focus}. ${config.figure.description}`, body);
 }
 
@@ -193,4 +190,4 @@ const panels = [await header()];
 if (config.links.length) panels.push(await section('links', 'Links'), ...await rows(config.links, 3, linkButton));
 if (config.projects.length) panels.push(await section('projetos', 'Projetos em destaque'), ...await rows(config.projects, 2, projectCard));
 panels.push(await toolPanel());
-await writeFile(readme, `<!-- Gerado por tools/profile/build.mjs. Edite tools/profile/profile.json. Layout adaptado de Giorgi Kobaidze (MIT). -->\n<p align="center">\n${panels.join('\n')}\n</p>\n`);
+await writeFile(readme, `<!-- Gerado por tools/profile/build.mjs. Edite tools/profile/profile.json. Layout adaptado de Giorgi Kobaidze (MIT). -->\n<p align="center">\n${panels.join('\n')}\n</p>\n\n**Equação da capa** · $${config.figure.equation}$\n`);

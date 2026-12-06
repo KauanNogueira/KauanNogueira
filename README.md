@@ -7,3 +7,5 @@
 <a href="https://github.com/KauanNogueira/projeto-de-pesquisa"><img src="./assets/terminal/laplace.svg" width="50%" align="top" alt="Equação de Laplace. Simulação de temperatura em uma placa bidimensional. Diferenças finitas · Cholesky."></a><a href="https://github.com/KauanNogueira/screwcounter"><img src="./assets/terminal/screwcounter.svg" width="50%" align="top" alt="Screw Counter. Visão computacional para contar parafusos em imagens. Watershed · Random Forest."></a>
 <img src="./assets/terminal/ferramentas.svg" width="100%" align="top" alt="Ferramentas. Numérico: Python, NumPy, SciPy. Visualização: Matplotlib. Visão: OpenCV, scikit-learn.">
 </p>
+
+**Equação da capa** · $\nabla^{2} T = 0$
