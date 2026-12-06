@@ -1,12 +1,8 @@
 {
   "name": "Kauan Tavares",
-  "terminal": "kauan@lab:~",
   "role": "Estudante de Física",
   "focus": "Física computacional · Modelagem matemática",
   "figure": {
-    "file": "placa-laplace.png",
-    "equation": "\\nabla^{2} T = 0",
-    "label": "Placa 2D",
     "description": "Distribuição de temperatura em uma placa bidimensional, calculada pela equação de Laplace."
   },
   "links": [

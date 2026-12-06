@@ -1,4 +1,3 @@
-
 <p align="center">
 <img src="./assets/terminal/cabecalho.svg" width="100%" align="top" alt="Kauan Tavares. Estudante de Física. Física computacional · Modelagem matemática. Distribuição de temperatura em uma placa bidimensional, calculada pela equação de Laplace.">
 <img src="./assets/terminal/secao-links.svg" width="100%" align="top" alt="Links">

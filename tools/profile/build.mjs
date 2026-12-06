@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import opentype from 'opentype.js';
 
 const config = JSON.parse(await readFile(new URL('./profile.json', import.meta.url), 'utf8'));
@@ -8,14 +8,14 @@ const W = 880;
 const edge = 12;
 const inset = 38;
 const palette = {
-  ground: '#0f1511', bar: '#1b251c', rule: '#3e5040', faint: '#29362c', corner: '#768d6a',
-  ink: '#e7ede0', dim: '#aebca8', mint: '#bcd997', amber: '#e3c386',
+  ground: '#0f1511', rule: '#3e5040', faint: '#29362c', corner: '#768d6a',
+  ink: '#e7ede0', dim: '#aebca8', mint: '#bcd997',
   neon: ['#b5f07f', '#ffcb81', '#8ee3c1'],
 };
 const fonts = {};
 for (const [name, filename] of Object.entries({
   mono: 'IBMPlexMono-Regular.otf', medium: 'IBMPlexMono-Medium.otf',
-  sans: 'IBMPlexSans-SemiBold.otf', display: 'IBMPlexSans-Bold.otf',
+  sans: 'IBMPlexSans-SemiBold.otf',
 })) {
   const bytes = await readFile(new URL(`./fonts/${filename}`, import.meta.url));
   fonts[name] = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
@@ -68,9 +68,13 @@ function slice(width, height, title, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">\n<title id="title">${escape(title)}</title>\n${body}\n</svg>\n`;
 }
 
+function image(name, width, alt) {
+  return `<img src="./assets/terminal/${name}" width="${Math.floor(width / W * 10000) / 100}%" align="top" alt="${escape(alt)}">`;
+}
+
 async function asset(name, width, height, alt, body, url) {
   await writeFile(new URL(name, output), slice(width, height, alt, body));
-  const img = `<img src="./assets/terminal/${name}" width="${Math.floor(width / W * 10000) / 100}%" align="top" alt="${escape(alt)}">`;
+  const img = image(name, width, alt);
   return url ? `<a href="${escape(url)}">${img}</a>` : img;
 }
 
@@ -79,27 +83,6 @@ function section(id, name) {
   return asset(`secao-${id}.svg`, W, height, name, frame(W, height) +
     path(`M${inset} 9H${W - inset}`, palette.rule) +
     text(`~/${id}`, inset, 46, { size: 25, font: 'medium', color: palette.mint }));
-}
-
-async function header() {
-  const height = 258;
-  const picture = await readFile(new URL(config.figure.file, import.meta.url));
-  const windowButtons = ['#c78a69', '#d1ae6b', '#93bc7f'].map((color, index) =>
-    `<circle cx="${41 + index * 17}" cy="31" r="4" fill="${color}"/>`).join('');
-  const body = frame(W, height, true, true, edge) +
-    rect(edge, edge, W - 2 * edge, 38, palette.bar) +
-    path(`M${edge} ${edge}H${W - edge}M${edge} 50H${W - edge}`, palette.rule) +
-    path('M6 31V6H31M849 6H874V31', palette.corner) + windowButtons +
-    text(config.terminal, 100, 36, { size: 16, font: 'medium', color: palette.dim, max: 725 }) +
-    text('$ whoami', inset, 94, { size: 20, font: 'medium', color: palette.mint }) +
-    text(config.name, inset, 157, { size: 60, font: 'display', max: 566 }) +
-    text(config.role, inset, 195, { size: 23, font: 'sans', color: palette.dim, max: 566 }) +
-    text(config.focus, inset, 227, { size: 18, color: palette.mint, max: 566 }) +
-    rect(664, 65, 164, 155, '#1e3022') +
-    path('M653 70V63H660M832 63H839V70M653 214V221H660M832 221H839V214M641 72V218', '#52664e') +
-    `<image href="data:image/png;base64,${picture.toString('base64')}" x="670" y="65" width="152" height="152"/>` +
-    text(config.figure.label, 670, 241, { size: 15, color: palette.amber, max: 152 });
-  return asset('cabecalho.svg', W, height, `${config.name}. ${config.role}. ${config.focus}. ${config.figure.description}`, body);
 }
 
 const neonFilter = '<defs><filter id="neon" x="-50%" y="-70%" width="200%" height="240%"><feGaussianBlur stdDeviation="4"/></filter></defs>';
@@ -186,8 +169,10 @@ for (const [prefix, entries] of [['link-', config.links], ['', config.projects]]
 }
 
 await mkdir(output, { recursive: true });
-const panels = [await header()];
+const header = 'cabecalho.svg';
+await access(new URL(header, output));
+const panels = [image(header, W, `${config.name}. ${config.role}. ${config.focus}. ${config.figure.description}`)];
 if (config.links.length) panels.push(await section('links', 'Links'), ...await rows(config.links, 3, linkButton));
 if (config.projects.length) panels.push(await section('projetos', 'Projetos em destaque'), ...await rows(config.projects, 2, projectCard));
 panels.push(await toolPanel());
-await writeFile(readme, `<!-- Gerado por tools/profile/build.mjs. Edite tools/profile/profile.json. Layout adaptado de Giorgi Kobaidze (MIT). -->\n<p align="center">\n${panels.join('\n')}\n</p>\n\n**Equação da capa** · $${config.figure.equation}$\n`);
+await writeFile(readme, `<p align="center">\n${panels.join('\n')}\n</p>\n`);
