@@ -1,8 +1,13 @@
-# Kauan Tavares
+![Kauan Tavares · Física computacional. Ao lado, um mapa de temperatura em uma placa obtido com a equação de Laplace.](assets/laplace-cover.png)
 
-Estudo física computacional e uso Python para explorar métodos numéricos.
+Estudo Física e uso **Python** para explorar modelos matemáticos e métodos numéricos.
 
-## Projetos 🧮
+## Projetos em destaque
 
-- [Equação de Laplace](https://github.com/KauanNogueira/projeto-de-pesquisa) — solução numérica em Python para uma placa bidimensional.
-- [Screw Counter](https://github.com/KauanNogueira/screwcounter) — contagem de parafusos em imagens com visão computacional.
+**🌡️ [Equação de Laplace em 2D](https://github.com/KauanNogueira/projeto-de-pesquisa)**\
+Simulação da temperatura em uma placa por diferenças finitas.\
+`NumPy` `SciPy` `Matplotlib`
+
+**📷 [Screw Counter](https://github.com/KauanNogueira/screwcounter)**\
+Contagem de parafusos em imagens com segmentação e classificação.\
+`OpenCV` `scikit-learn`
