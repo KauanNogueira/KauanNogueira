@@ -1,34 +1,17 @@
 {
   "name": "Kauan Tavares",
-  "role": "Estudante de Física",
-  "focus": "Física computacional · Modelagem matemática",
-  "figure": {
-    "description": "Distribuição de temperatura em uma placa bidimensional, calculada pela equação de Laplace."
-  },
-  "links": [
-    { "id": "repositorios", "label": "Repositórios", "url": "https://github.com/KauanNogueira?tab=repositories" },
-    { "id": "infinito", "label": "Infinito Consciente", "url": "https://www.instagram.com/infconsciente/" },
-    { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/_kauantavares_/" }
-  ],
+  "intro": "Estudo Física com foco em física computacional e modelagem matemática.",
   "projects": [
     {
-      "id": "laplace",
       "title": "Equação de Laplace",
-      "description": "Simulação de temperatura em uma placa bidimensional.",
-      "methods": ["Diferenças finitas", "Cholesky"],
+      "description": "Simulação da temperatura em uma placa bidimensional.",
       "url": "https://github.com/KauanNogueira/projeto-de-pesquisa"
     },
     {
-      "id": "screwcounter",
       "title": "Screw Counter",
-      "description": "Visão computacional para contar parafusos em imagens.",
-      "methods": ["Watershed", "Random Forest"],
+      "description": "Contagem de parafusos em imagens com visão computacional.",
       "url": "https://github.com/KauanNogueira/screwcounter"
     }
   ],
-  "tools": [
-    { "label": "Numérico", "items": ["Python", "NumPy", "SciPy"] },
-    { "label": "Visualização", "items": ["Matplotlib"] },
-    { "label": "Visão", "items": ["OpenCV", "scikit-learn"] }
-  ]
+  "tools": ["Python", "NumPy", "SciPy", "Matplotlib", "OpenCV", "scikit-learn"]
 }
