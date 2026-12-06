@@ -169,7 +169,7 @@ for (const [prefix, entries] of [['link-', config.links], ['', config.projects]]
 }
 
 await mkdir(output, { recursive: true });
-const header = 'cabecalho.svg';
+const header = 'cabecalho-contornos.svg';
 await access(new URL(header, output));
 const panels = [image(header, W, `${config.name}. ${config.role}. ${config.focus}. ${config.figure.description}`)];
 if (config.links.length) panels.push(await section('links', 'Links'), ...await rows(config.links, 3, linkButton));

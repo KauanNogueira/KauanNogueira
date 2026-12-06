@@ -1,6 +1,6 @@
 # Editar o perfil
 
-Altere os links, os projetos e os textos do perfil em [profile.json](profile.json). Para editar o cabeçalho, exporte o documento do VectorCraft para `assets/terminal/cabecalho.svg`.
+Altere os links, os projetos e os textos do perfil em [profile.json](profile.json). Para atualizar o cabeçalho, exporte o documento do VectorCraft para `assets/terminal/cabecalho-contornos.svg` com a opção de converter o texto em curvas.
 
 Use estes comandos na raiz do repositório para gerar o README e os SVGs.
 
